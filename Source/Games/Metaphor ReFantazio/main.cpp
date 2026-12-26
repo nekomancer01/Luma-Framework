@@ -484,7 +484,7 @@ class MetaphorReFantazio final : public Game
 
    static bool UseSRForUpscaling(const DeviceData& device_data)
    {
-      return (upscaling_mode == UpscalingMode::SuperResolution || (upscaling_mode == UpscalingMode::Auto && device_data.sr_type == SR::Type::DLSS)) && !device_data.sr_suppressed;
+      return (upscaling_mode == UpscalingMode::SuperResolution || (upscaling_mode == UpscalingMode::Auto && (device_data.sr_type == SR::Type::DLSS || device_data.sr_type == SR::Type::FSR_4))) && !device_data.sr_suppressed;
    }
 
    static ContextTag GetContextTag(ID3D11DeviceContext* device_context)
